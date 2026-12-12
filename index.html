@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vistaaar Technology | AI Websites & Business Automation — Vadodara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1220;
+      --bg-card-dark: #131d33;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 18, 32, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .brand {
+      color: var(--white); font-weight: 800; font-size: 1.2rem;
+      text-decoration: none; display: flex; align-items: center; gap: 10px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white); width: 32px; height: 32px; border-radius: 8px;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.95rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--white); }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 10px;
+      font-weight: 600; text-decoration: none; cursor: pointer; border: none;
+      font-size: 0.95rem; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); }
+    .menu-toggle {
+      display: none; background: none; border: none; color: var(--white);
+      font-size: 1.6rem; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, var(--bg-dark) 55%);
+      color: var(--white); padding: 80px 0 90px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center;
+    }
+    .pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15;
+      font-weight: 800; margin-bottom: 18px;
+    }
+    .hero p { color: #cbd5e1; font-size: 1.08rem; margin-bottom: 28px; max-width: 560px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-panel {
+      background: var(--bg-card-dark); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .panel-title { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+    .metric-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 14px; background: rgba(255,255,255,0.04);
+      border-radius: 10px; margin-bottom: 10px;
+    }
+    .metric-row span { color: #cbd5e1; font-size: 0.92rem; }
+    .metric-row strong { color: #34d399; font-size: 0.95rem; }
+
+    /* Sections */
+    section { padding: 78px 0; }
+    .bg-soft { background: var(--bg-light); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+    .section-head p { color: var(--text-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07); }
+    .card-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      color: var(--primary); background: #eff6ff; padding: 4px 10px;
+      border-radius: 6px; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .check-list { list-style: none; }
+    .check-list li {
+      font-size: 0.92rem; color: #334155; padding: 5px 0;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .check-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+    /* Pricing */
+    .pricing-tabs {
+      display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--white); font-weight: 600; cursor: pointer; color: var(--text-muted);
+    }
+    .tab-btn.active {
+      background: var(--bg-dark); color: var(--white); border-color: var(--bg-dark);
+    }
+    .price-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border: 2px solid var(--primary); box-shadow: 0 14px 36px rgba(37, 99, 235, 0.12); }
+    .popular-badge {
+      position: absolute; top: -12px; right: 20px; background: var(--primary);
+      color: var(--white); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+    .price { font-size: 2rem; font-weight: 800; margin: 10px 0 6px; color: var(--text-main); }
+    .price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+    .price-btn { width: 100%; text-align: center; margin-top: 22px; }
+    .hidden { display: none; }
+
+    /* Contact Form */
+    .contact-box {
+      max-width: 720px; margin: 0 auto; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 34px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-family: inherit; font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .form-status {
+      margin-top: 16px; padding: 14px; border-radius: 10px; font-size: 0.92rem; display: none;
+    }
+    .form-status.success { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .form-status.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    footer {
+      background: var(--bg-dark); color: #94a3b8; padding: 36px 0; text-align: center; font-size: 0.9rem;
+    }
+    footer strong { color: var(--white); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      nav {
+        display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0;
+        background: var(--bg-dark); padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      nav.open { display: flex; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">V</span>
+        <span>Vistaaar Technology</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <nav id="mainNav">
+        <a href="#divisions">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="btn btn-primary">Book Free Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Vadodara • Gujarat • Serving Businesses Across India</span>
+        <h1>Websites &amp; AI Automation Built to Capture Every Customer</h1>
+        <p>
+          Stop losing leads when your office is closed. Vistaaar Technology builds high-converting
+          websites paired with 24/7 AI enquiry assistants and automated follow-ups.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Request Live Demo</a>
+          <a href="#pricing" class="btn btn-outline">View Packages</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-title">System Architecture Blueprint</div>
+        <div class="metric-row">
+          <span>AI Enquiry Response Target</span>
+          <strong>&lt; 10 Seconds (24/7)</strong>
+        </div>
+        <div class="metric-row">
+          <span>Lead Sync</span>
+          <strong>Google Sheets / CRM</strong>
+        </div>
+        <div class="metric-row">
+          <span>Mobile &amp; Speed Focus</span>
+          <strong>Conversion-First UI</strong>
+        </div>
+        <div class="metric-row" style="margin-bottom:0;">
+          <span>Typical Launch Timeline</span>
+          <strong>7–14 Days</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="divisions">
+    <div class="container">
+      <div class="section-head">
+        <h2>Two Connected Growth Divisions</h2>
+        <p>We combine clean web engineering with practical AI workflows so your website actually generates enquiries.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">DIVISION 01</span>
+          <h3>Conversion Website Development</h3>
+          <p>Fast, mobile-ready websites engineered for clarity, trust, and direct lead or booking capture.</p>
+          <ul class="check-list">
+            <li>Real estate project &amp; developer showcase sites</li>
+            <li>Hospital, clinic &amp; doctor appointment websites</li>
+            <li>Boutique, hospitality &amp; brand storefronts</li>
+            <li>Custom booking systems &amp; landing pages</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-tag">DIVISION 02</span>
+          <h3>AI Business Automation</h3>
+          <p>Practical AI assistants and workflow automations that reply instantly and eliminate manual follow-ups.</p>
+          <ul class="check-list">
+            <li>24/7 AI customer enquiry &amp; FAQ assistant</li>
+            <li>Automated lead qualification &amp; CRM logging</li>
+            <li>Instant WhatsApp &amp; email follow-up workflows</li>
+            <li>API integrations with Google Sheets &amp; calendars</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="industries" class="bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Built for High-Trust Industries</h2>
+        <p>Focused solutions designed around how your buyers actually enquire and book.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Real Estate</h3>
+          <p>Showcase floor plans, RERA details, site-visit scheduling, and capture ad leads before competitors call back.</p>
+        </div>
+        <div class="card">
+          <h3>Hospitals &amp; Clinics</h3>
+          <p>Doctor profiles, department pages, instant appointment requests, and 24/7 AI answers for patient timings and location.</p>
+        </div>
+        <div class="card">
+          <h3>Boutiques &amp; Hospitality</h3>
+          <p>Premium visual storytelling, room or catalogue enquiries, and automated booking confirmations without heavy commissions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Transparent Packages</h2>
+        <p>Clear project scope. 50% advance to start, 50% on delivery. Third-party domain, hosting, and API usage billed transparently at actuals.</p>
+      </div>
+
+      <div class="pricing-tabs">
+        <button class="tab-btn active" onclick="switchTab('web', this)">Website Development</button>
+        <button class="tab-btn" onclick="switchTab('ai', this)">AI Automation</button>
+      </div>
+
+      <!-- Website Pricing -->
+      <div id="tab-web" class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Starter Website</h3>
+            <div class="price">₹29,999 <small>/ one-time</small></div>
+            <p>Ideal for clinics, boutiques, and local service brands launching fast.</p>
+            <ul class="check-list">
+              <li>Up to 5 custom responsive pages</li>
+              <li>Mobile-first UI &amp; speed optimisation</li>
+              <li>Enquiry form + WhatsApp click-to-chat</li>
+              <li>Google Maps &amp; basic SEO setup</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary price-btn" onclick="selectPackage('Website Starter (₹29,999)')">Select Starter</button>
+        </div>
+
+        <div class="card price-card featured">
+          <span class="popular-badge">MOST POPULAR</span>
+          <div>
+            <h3>Business Website</h3>
+            <div class="price">₹44,999 <small>/ one-time</small></div>
+            <p>Built for real estate projects, hospitals, and growing brands.</p>
+            <ul class="check-list">
+              <li>Up to 10 pages + dynamic sections</li>
+              <li>Booking / site-visit request system</li>
+              <li>Google Sheets / CRM lead capture</li>
+              <li>1 month post-launch support</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary price-btn" onclick="selectPackage('Website Business (₹44,999)')">Select Business</button>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Premium Web App</h3>
+            <div class="price">₹64,999 <small>/ one-time</small></div>
+            <p>Custom web applications with integrated AI enquiry assistant.</p>
+            <ul class="check-list">
+              <li>Custom web portal / booking engine</li>
+              <li>Built-in AI website enquiry assistant</li>
+              <li>Database backend &amp; admin lead view</li>
+              <li>Priority QA &amp; launch support</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary price-btn" onclick="selectPackage('Website Premium (₹64,999)')">Select Premium</button>
+        </div>
+      </div>
+
+      <!-- AI Pricing -->
+      <div id="tab-ai" class="grid-3 hidden">
+        <div class="card price-card">
+          <div>
+            <h3>Starter AI System</h3>
+            <div class="price">₹24,999 <small>/ setup</small></div>
+            <p>24/7 AI website enquiry assistant trained on your business details.</p>
+            <ul class="check-list">
+              <li>Custom AI assistant on your website</li>
+              <li>Captures Name, Phone &amp; Requirement</li>
+              <li>Logs every lead to Google Sheets</li>
+              <li>Instant owner email notification</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary price-btn" onclick="selectPackage('AI Starter (₹24,999)')">Select Starter AI</button>
+        </div>
+
+        <div class="card price-card featured">
+          <span class="popular-badge">BEST ROI</span>
+          <div>
+            <h3>Business Automation</h3>
+            <div class="price">₹44,999 <small>/ setup</small></div>
+            <p>Complete lead capture, qualification &amp; automated follow-up pipeline.</p>
+            <ul class="check-list">
+              <li>AI lead qualifier (Hot / Warm / Cold)</li>
+              <li>CRM + Google Sheets two-way sync</li>
+              <li>Automated email / WhatsApp follow-ups</li>
+              <li>Calendar / appointment booking link</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary price-btn" onclick="selectPackage('AI Business (₹44,999)')">Select Business AI</button>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Advanced AI System</h3>
+            <div class="price">₹74,999 <small>/ setup</small></div>
+            <p>Multi-step workflow automation across support, sales, and operations.</p>
+            <ul class="check-list">
+              <li>Multi-channel AI support workflows</li>
+              <li>Custom API &amp; database integrations</li>
+              <li>Automated reporting dashboard</li>
+              <li>Dedicated testing &amp; team training</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary price-btn" onclick="selectPackage('AI Advanced (₹74,999)')">Select Advanced AI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Request Your Live Demo</h2>
+        <p>Tell us about your business and we will show you a working prototype tailored to your industry.</p>
+      </div>
+
+      <div class="contact-box">
+        <form id="leadForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" placeholder="e.g., Rajesh Patel" required />
+            </div>
+            <div class="form-group">
+              <label for="business">Business / Clinic / Project Name *</label>
+              <input type="text" id="business" placeholder="e.g., Horizon Realty" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="phone" placeholder="10-digit mobile number" required />
+            </div>
+            <div class="form-group">
+              <label for="industry">Industry</label>
+              <select id="industry">
+                <option value="Real Estate">Real Estate</option>
+                <option value="Hospital / Clinic">Hospital / Clinic</option>
+                <option value="Boutique / Hospitality">Boutique / Hospitality</option>
+                <option value="Other Business">Other Business</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="packageSelect">Interested Package</label>
+              <select id="packageSelect">
+                <option value="Not sure yet — Recommend for me">Not sure yet — Recommend for me</option>
+                <option value="Website Starter (₹29,999)">Website Starter (₹29,999)</option>
+                <option value="Website Business (₹44,999)">Website Business (₹44,999)</option>
+                <option value="Website Premium (₹64,999)">Website Premium (₹64,999)</option>
+                <option value="AI Starter (₹24,999)">AI Starter (₹24,999)</option>
+                <option value="AI Business (₹44,999)">AI Business (₹44,999)</option>
+                <option value="AI Advanced (₹74,999)">AI Advanced (₹74,999)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="notes">What is your main goal?</label>
+              <textarea id="notes" rows="3" placeholder="e.g., Need a new website and automated WhatsApp follow-ups for property leads"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Enquiry</button>
+          <div id="formStatus" class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>Vistaaar Technology</strong> • Vadodara, Gujarat, India<br />
+      <span>AI-Powered Websites &amp; Business Automation • © 2026 Vistaaar Technology</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+
+    // Pricing tab switcher
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-web').classList.toggle('hidden', tabName !== 'web');
+      document.getElementById('tab-ai').classList.toggle('hidden', tabName !== 'ai');
+    }
+
+    // Auto-select package and scroll to contact form
+    function selectPackage(packageName) {
+      const select = document.getElementById('packageSelect');
+      select.value = packageName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Form validation (Day 1 local preview; Day 2 will connect to Google Sheets backend)
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const business = document.getElementById('business').value.trim();
+      const phone = document.getElementById('phone').value.replace(/\D/g, '');
+      const pkg = document.getElementById('packageSelect').value;
+      const status = document.getElementById('formStatus');
+
+      if (phone.length < 10) {
+        status.className = 'form-status error';
+        status.textContent = 'Please enter a valid 10-digit phone or WhatsApp number.';
+        return;
+      }
+
+      status.className = 'form-status success';
+      status.textContent = `Thank you, ${name}! Enquiry validated for ${business} (${pkg}). Next step on Day 2: connecting this form to your live Google Sheets & email alert.`;
+    });
+  </script>
+</body>
+</html>
